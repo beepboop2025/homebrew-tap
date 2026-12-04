@@ -11,23 +11,24 @@ class FinancialEvidence < Formula
   def install
     python = formula_opt_bin("python@3.14")/"python3.14"
     site_packages = Language::Python.site_packages("python3.14")
-    package = libexec/site_packages/"financial_evidence"
+    package_root = libexec/site_packages
+    package = package_root/"financial_evidence"
     package.install Dir["src/financial_evidence/*.py"]
     package.install "src/financial_evidence/runtime"
 
     (bin/"financial-evidence").write <<~SH
       #!/bin/bash
-      export PYTHONPATH="#{libexec/site_packages}${PYTHONPATH:+:$PYTHONPATH}"
+      export PYTHONPATH="#{package_root}${PYTHONPATH:+:$PYTHONPATH}"
       exec "#{python}" -m financial_evidence "$@"
     SH
     (bin/"financial-evidence-mcp").write <<~SH
       #!/bin/bash
-      export PYTHONPATH="#{libexec/site_packages}${PYTHONPATH:+:$PYTHONPATH}"
+      export PYTHONPATH="#{package_root}${PYTHONPATH:+:$PYTHONPATH}"
       exec "#{python}" -m financial_evidence.mcp "$@"
     SH
     (bin/"financial-evidence-runtime").write <<~SH
       #!/bin/bash
-      export PYTHONPATH="#{libexec/site_packages}${PYTHONPATH:+:$PYTHONPATH}"
+      export PYTHONPATH="#{package_root}${PYTHONPATH:+:$PYTHONPATH}"
       exec "#{python}" -m financial_evidence.runtime.cli "$@"
     SH
     chmod 0755, bin/"financial-evidence"
