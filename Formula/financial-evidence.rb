@@ -3,8 +3,8 @@ class FinancialEvidence < Formula
 
   desc "Read-only CLI and MCP router for public financial evidence"
   homepage "https://github.com/beepboop2025/financial-evidence-skills"
-  url "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.17/financial_evidence-0.1.17.tar.gz"
-  sha256 "1ba59c858adbc39e1b49c5fb09b33eddea1dd7e97a3698e8db06bf77d886238e"
+  url "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial_evidence-0.1.19.tar.gz"
+  sha256 "24bb81f1004c895ec649d5cc638ad451940ef70ec321f65fb954e3cfb451fe6b"
   license "MIT"
   head "https://github.com/beepboop2025/financial-evidence-skills.git", branch: "main"
 
